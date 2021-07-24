@@ -2,6 +2,7 @@
 
 Hi! This is my first module, please keep that in mind while testing/using this module. This module is aimed at allowing the target to execute certain automatic actions like "shaking" in response to being hit as well as being able to play sounds specific to the target being hit.
 
+https://youtu.be/PV8iikcAlA8
 ## The Audio Database
 The target reaction sound paths must be provided in module settings via a JSON file. The file should be setup like below:
 	
@@ -33,4 +34,3 @@ The general structure is
 	}
 The dead and hurt objects can be single paths or arrays of paths. These paths are used to register a database with sequencer and then played when the monster whose name is recognized gets hurt or dies.
 
-https://youtu.be/PV8iikcAlA8
