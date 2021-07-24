@@ -33,4 +33,4 @@ The general structure is
 	}
 The dead and hurt objects can be single paths or arrays of paths. These paths are used to register a database with sequencer and then played when the monster whose name is recognized gets hurt or dies.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/PV8iikcAlA8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+https://youtu.be/PV8iikcAlA8
