@@ -1,36 +1,39 @@
-# Welcome to the Target Reacts Wiki!
+# Target Reacts
+## This module requires the following modules
+- Sequencer
+- Token Magic Fx
+- MIDI-QOL
 
-Hi! This is my first module, please keep that in mind while testing/using this module. This module is aimed at allowing the target to execute certain automatic actions like "shaking" in response to being hit as well as being able to play sounds specific to the target being hit.
+## Overview
+- This module works in conjunction with MIDI-QOL to add certain effects to the target when they are hit by a roll. 
+- Reactions can be set up and customzied for each item, as well as each target individually
+- Sounds can be added to targets to be played at random when they are hit
 
-https://youtu.be/PV8iikcAlA8
-## The Audio Database
-The target reaction sound paths must be provided in module settings via a JSON file. The file should be setup like below:
-	
-	{
+## Usage Instructions
 
-		"Thug":
+# Item Settings
+- These are the item specific settings. The first tab controlls settings for when the target is hit, but does not die from the hit
+- The second tab controlls settings for when the target dies from the hit 
 
-			{"dead": "Audio/Neverwinter_Assets/Combat/Hurt_Sounds/Male_Humanoid/dead.wav",
+![target-reacts-item-settings](https://user-images.githubusercontent.com/32877348/142693460-f01692ab-0783-4fed-b889-89c407a7a74e.png)
+- **Reaction Delay:** Delay on the target's reaction caused by this item 
+- **Shake Magnitude:** How far from the initial spot the target will move
+- **Shake Amount:** How many times to shake the target
+- **Shake Duration:** How long each (singular) shake animation will take in ms
 
-				"hurt": ["Audio/Neverwinter_Assets/Combat/Hurt_Sounds/Male_Humanoid/hit1.wav",
+# Actor Settings
+- These are the actor specific settings. Similarly to the item settings, the first tab controlls settings for when the target is hit, but does not die from the hit
+- The second tab controlls settings for when the target dies from the hit 
 
-						"Audio/Neverwinter_Assets/Combat/Hurt_Sounds/Male_Humanoid/hit2.wav",
+![target-reacts-actor-settings](https://user-images.githubusercontent.com/32877348/142693877-d37d92c6-fc0d-4705-bc48-2c4330d8e5e9.png)
+- **Sound File Path:** Path to the sound file 
+- **Add Sound:** Add a new row to be assign another sound
+- **Remove Sound:** Remove the bottom sound file row
+- **Target Volume:** Volume of the sound effect played
+- **Enable Blood:** Put a blood splash on the target when it is hit
+- **Blood Color:** The color of the blood splash to be put on the target
 
-						"Audio/Neverwinter_Assets/Combat/Hurt_Sounds/Male_Humanoid/hit3.wav"]},
-		"Mimic":
+# Scene Controls
+- A new button in the token scene control can be used to remove any TargetReacts blood effects on a token. The token must be selected before the button is pressed. 
 
-			{"dead": "Audio/Neverwinter_Assets/Combat/Hurt_Sounds/Devil/dead.wav",
-
-				"hurt": ["Audio/Neverwinter_Assets/Combat/Hurt_Sounds/Devil/hit1.wav",
-
-						"Audio/Neverwinter_Assets/Combat/Hurt_Sounds/Devil/hit2.wav"]},
-	}
-	
-The general structure is 
-	
-	{
-			"NPC NAME" : {"dead" : ["DeathSound1Path", "DeathSound2Path"], 
-							"hurt" : ["HurtSound1Path", "HurtSound2Path"]}
-	}
-The dead and hurt objects can be single paths or arrays of paths. These paths are used to register a database with sequencer and then played when the monster whose name is recognized gets hurt or dies.
-
+![target-reacts-scene-menu](https://user-images.githubusercontent.com/32877348/142694361-f842cf86-d0f6-4235-b5ba-881ef0a54a97.png)
